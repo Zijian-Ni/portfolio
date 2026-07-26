@@ -9,6 +9,7 @@
     const canvas = document.getElementById('particles-canvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let width, height, particles, mouse, animId;
 
@@ -116,7 +117,7 @@
             if (p.y > height + 10) p.y = -10;
         }
 
-        animId = requestAnimationFrame(draw);
+        if (!reduceMotion && !document.hidden) animId = requestAnimationFrame(draw);
     }
 
     // Events
@@ -133,6 +134,15 @@
     window.addEventListener('mouseout', () => {
         mouse.x = -1000;
         mouse.y = -1000;
+    });
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden && animId) {
+            cancelAnimationFrame(animId);
+            animId = null;
+        } else if (!document.hidden && !reduceMotion && !animId) {
+            animId = requestAnimationFrame(draw);
+        }
     });
 
     // Init

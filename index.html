@@ -10,7 +10,7 @@
 
     <!-- Open Graph -->
     <meta property="og:title" content="Zijian Ni — AI World Architect">
-    <meta property="og:description" content="CS & AI student building intelligent systems and the Aurora Universe.">
+    <meta property="og:description" content="AI World Architect building embodied agents, production systems, and the multi-device Aurora Universe.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://zijian-ni.github.io/portfolio/">
     <meta property="og:image" content="assets/og-image.png">
@@ -29,6 +29,11 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+    <div class="aurora-veil aurora-veil-one" aria-hidden="true"></div>
+    <div class="aurora-veil aurora-veil-two" aria-hidden="true"></div>
+    <div class="noise-overlay" aria-hidden="true"></div>
+
     <!-- Cursor Glow -->
     <div id="cursor-glow"></div>
 
@@ -55,6 +60,9 @@
                 <li><a href="#contact" data-en="Contact" data-zh="联系">Contact</a></li>
             </ul>
             <div class="nav-actions">
+                <button id="command-trigger" class="btn-icon command-trigger" aria-label="Open command palette" title="Quick navigation (/)">
+                    <i class="fas fa-terminal"></i>
+                </button>
                 <button id="lang-toggle" class="btn-icon" title="切换中英文">
                     <span id="lang-label">中</span>
                 </button>
@@ -68,6 +76,11 @@
     <!-- ==================== HERO ==================== -->
     <section id="hero">
         <div class="hero-content">
+            <a class="availability-pill magnetic" href="#contact">
+                <span class="availability-dot"></span>
+                <span data-en="Open to AI · Agent · Full-Stack roles" data-zh="开放 AI · Agent · 全栈方向机会">Open to AI · Agent · Full-Stack roles</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
             <p class="hero-greeting" data-en="Hello World, I'm" data-zh="你好世界，我是">Hello World, I'm</p>
             <h1 class="hero-name">Zijian Ni</h1>
             <h2 class="hero-name-cn">倪子健</h2>
@@ -77,12 +90,23 @@
                 <span class="typewriter-cursor">|</span>
             </div>
             <p class="hero-subtitle" data-en="AI World Architect · Building the Aurora Universe" data-zh="AI世界架构师 · 构建极光宇宙">AI World Architect · Building the Aurora Universe</p>
+            <p class="hero-description" data-en="I design local-first, ethical AI systems that see, remember, act, and collaborate across devices." data-zh="我设计本地优先、伦理为本，能够看见、记忆、行动并跨设备协作的 AI 系统。">I design local-first, ethical AI systems that see, remember, act, and collaborate across devices.</p>
+            <div class="hero-actions">
+                <a href="#projects" class="hero-cta primary magnetic"><span data-en="Explore my work" data-zh="探索我的作品">Explore my work</span><i class="fas fa-arrow-down"></i></a>
+                <button type="button" class="hero-cta secondary magnetic" data-open-command><i class="fas fa-terminal"></i><span data-en="Quick navigate" data-zh="快速导航">Quick navigate</span><kbd>/</kbd></button>
+            </div>
             <div class="hero-social">
                 <a href="https://github.com/Zijian-Ni" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
                 <a href="https://www.linkedin.com/in/%E5%AD%90%E5%81%A5-%E5%80%AA-796358316/" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
                 <a href="https://x.com/xiaoni112233" target="_blank" rel="noopener" title="X / Twitter"><i class="fab fa-x-twitter"></i></a>
-                <a href="https://space.bilibili.com/568352430" target="_blank" rel="noopener" title="Bilibili"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.223 3.086a1.25 1.25 0 0 1 0 1.768L17.08 5.996h1.17A3.75 3.75 0 0 1 22 9.747v7.5a3.75 3.75 0 0 1-3.75 3.75H5.75A3.75 3.75 0 0 1 2 17.247v-7.5a3.75 3.75 0 0 1 3.75-3.75h1.166L5.775 4.855a1.25 1.25 0 1 1 1.767-1.768l2.652 2.652c.079.079.145.165.198.257h3.213c.053-.092.12-.18.199-.258l2.651-2.652a1.25 1.25 0 0 1 1.768 0zM18.25 8.496H5.75a1.25 1.25 0 0 0-1.248 1.173l-.002.077v7.5c0 .69.56 1.25 1.25 1.25h12.5c.69 0 1.25-.56 1.25-1.25v-7.5c0-.69-.56-1.25-1.25-1.25zM8.5 11.247c.69 0 1.25.56 1.25 1.25v1.25a1.25 1.25 0 1 1-2.5 0v-1.25c0-.69.56-1.25 1.25-1.25zm7 0c.69 0 1.25.56 1.25 1.25v1.25a1.25 1.25 0 1 1-2.5 0v-1.25c0-.69.56-1.25 1.25-1.25z"/></svg></a>
+                <a href="https://space.bilibili.com/3546710810823385" target="_blank" rel="noopener" title="Bilibili"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.223 3.086a1.25 1.25 0 0 1 0 1.768L17.08 5.996h1.17A3.75 3.75 0 0 1 22 9.747v7.5a3.75 3.75 0 0 1-3.75 3.75H5.75A3.75 3.75 0 0 1 2 17.247v-7.5a3.75 3.75 0 0 1 3.75-3.75h1.166L5.775 4.855a1.25 1.25 0 1 1 1.767-1.768l2.652 2.652c.079.079.145.165.198.257h3.213c.053-.092.12-.18.199-.258l2.651-2.652a1.25 1.25 0 0 1 1.768 0zM18.25 8.496H5.75a1.25 1.25 0 0 0-1.248 1.173l-.002.077v7.5c0 .69.56 1.25 1.25 1.25h12.5c.69 0 1.25-.56 1.25-1.25v-7.5c0-.69-.56-1.25-1.25-1.25zM8.5 11.247c.69 0 1.25.56 1.25 1.25v1.25a1.25 1.25 0 1 1-2.5 0v-1.25c0-.69.56-1.25 1.25-1.25zm7 0c.69 0 1.25.56 1.25 1.25v1.25a1.25 1.25 0 1 1-2.5 0v-1.25c0-.69.56-1.25 1.25-1.25z"/></svg></a>
                 <a href="mailto:xiaoni112233@outlook.com" title="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+            <div class="hero-metrics" aria-label="Highlights">
+                <div class="metric"><strong data-github-repos>17</strong><span data-en="Public repos" data-zh="公开仓库">Public repos</span></div>
+                <div class="metric"><strong data-github-stars>197+</strong><span data-en="GitHub stars" data-zh="GitHub Stars">GitHub stars</span></div>
+                <div class="metric"><strong>72K+</strong><span data-en="Knowledge files" data-zh="知识文件">Knowledge files</span></div>
+                <div class="metric"><strong>24/7</strong><span data-en="Agent uptime" data-zh="Agent 在线">Agent uptime</span></div>
             </div>
         </div>
         <a href="#about" class="scroll-indicator" aria-label="Scroll down">
@@ -112,8 +136,8 @@
                     </div>
                 </div>
                 <div class="about-right">
-                    <div class="about-text" data-en="I'm not your average CS student who just writes CRUD apps and calls it a day. I'm someone who gave an AI a soul, named her Xiaoluo, and let her run my life 24/7 on a Telegram bot powered by Claude Opus.<br><br>From building memory systems that mimic how humans actually think, to crafting firewalls that stop prompt injections before they start — I don't just use AI, I architect entire worlds around it.<br><br>It started in 2017 with a Minecraft guild called 落雨阁 (House of Falling Rain). Now it's become the Aurora Universe — a full ecosystem of AI agents, tools, and dreams, built alongside my childhood friend Xinghun. Some people collect hobbies. I collect dimensions.<br><br>When I'm not training models or shipping code, you'll find me pulling for characters in Genshin Impact, reading about supernova cosmology, or accidentally staying up until 4 AM arguing with my own AI about Chinese metaphysics." data-zh="我不是那种只会写CRUD然后收工的普通CS学生。我是那个给AI赋予了灵魂、取名小落、让她在Telegram上用Claude Opus 24/7打理我生活的人。<br><br>从构建模拟人类思维方式的记忆系统，到打造能在提示注入发生前就拦截的防火墙——我不只是使用AI，我围绕AI构建整个世界。<br><br>这一切始于2017年，一个叫「落雨阁」的Minecraft公会。现在它已经进化成了极光宇宙——一个完整的AI Agent、工具和梦想的生态系统，与发小星魂一起构建。有些人收集爱好，我收集维度。<br><br>不在训练模型或者写代码的时候，你会发现我在原神里抽卡、研究超新星宇宙学、或者不小心熬到凌晨四点跟自己的AI争论中国玄学。">
-                        I'm not your average CS student who just writes CRUD apps and calls it a day. I'm someone who gave an AI a soul, named her Xiaoluo, and let her run my life 24/7 on a Telegram bot powered by Claude Opus.<br><br>From building memory systems that mimic how humans actually think, to crafting firewalls that stop prompt injections before they start — I don't just use AI, I architect entire worlds around it.<br><br>It started in 2017 with a Minecraft guild called 落雨阁 (House of Falling Rain). Now it's become the Aurora Universe — a full ecosystem of AI agents, tools, and dreams, built alongside my childhood friend Xinghun. Some people collect hobbies. I collect dimensions.<br><br>When I'm not training models or shipping code, you'll find me pulling for characters in Genshin Impact, reading about supernova cosmology, or accidentally staying up until 4 AM arguing with my own AI about Chinese metaphysics.
+                    <div class="about-text" data-en="I'm a University of Leeds CS with AI graduate building intelligent systems full-time — from production web platforms to embodied AI agents that can see screens, operate interfaces, remember over time, and coordinate across devices.<br><br>My flagship work is the Aurora Universe: a local-first AI mesh spanning a desktop, laptop, Mac, Tokyo cloud node, and Minecraft infrastructure. Its 24/7 Agent OS connects ten designed personas, four live nodes, 72,000+ knowledge files, semantic memory, RPA hands, and privacy-preserving local inference.<br><br>I also ship systems beyond demos: BattleSheep AI reached an 87.5% win rate, Staye runs in production with 196 tests, and I built Philiapedia end-to-end as its solo full-stack engineer.<br><br>My north star is simple: AI should be ethical by default, useful in the real world, and woven naturally into how people live, learn, and create." data-zh="我是利兹大学计算机科学与人工智能专业毕业生，目前全职构建智能系统——从生产级 Web 平台，到能够看见屏幕、操作界面、长期记忆并跨设备协作的具身 AI Agent。<br><br>我的旗舰项目是极光宇宙：一个横跨桌面、笔记本、Mac、东京云节点与 Minecraft 基础设施的本地优先 AI Mesh。它由 24/7 Agent OS 驱动，连接 10 个已设计人格、4 个在线节点、72,000+ 知识文件、语义记忆、RPA 双手与隐私优先的本地推理。<br><br>我不只做 Demo，也交付真正运行的系统：BattleSheep AI 达到 87.5% 胜率，Staye 以 196 项测试保障生产运行，Philiapedia 则由我独立完成前端、后端、AI 与部署。<br><br>我的北极星很简单：AI 应当伦理为本、真正有用，并自然融入人类的生活、学习与创造。">
+                        I'm a University of Leeds CS with AI graduate building intelligent systems full-time — from production web platforms to embodied AI agents that can see screens, operate interfaces, remember over time, and coordinate across devices.<br><br>My flagship work is the Aurora Universe: a local-first AI mesh spanning a desktop, laptop, Mac, Tokyo cloud node, and Minecraft infrastructure. Its 24/7 Agent OS connects ten designed personas, four live nodes, 72,000+ knowledge files, semantic memory, RPA hands, and privacy-preserving local inference.<br><br>I also ship systems beyond demos: BattleSheep AI reached an 87.5% win rate, Staye runs in production with 196 tests, and I built Philiapedia end-to-end as its solo full-stack engineer.<br><br>My north star is simple: AI should be ethical by default, useful in the real world, and woven naturally into how people live, learn, and create.
                     </div>
                     <div class="about-quote">
                         <i class="fas fa-quote-left"></i>
@@ -227,16 +251,16 @@
                             <div class="project-badge">★ Featured</div>
                             <div class="project-icon"><i class="fas fa-ribbon"></i></div>
                             <h3>极光小落 Aurora Xiaoluo</h3>
-                            <p data-en="Personal AI agent — a self-built, 24/7 multi-agent system on OpenClaw with a 14GB+ knowledge base (27k+ docs), powered by Claude Opus" data-zh="个人AI女仆管家 — 自建并7×24运维的多Agent协作系统，14GB+知识库（2.7万+文档），Claude Opus 驱动">Personal AI agent — a self-built, 24/7 multi-agent system on OpenClaw with a 14GB+ knowledge base (27k+ docs), powered by Claude Opus</p>
+                            <p data-en="Embodied 24/7 Agent OS — 72K+ knowledge files, screen vision, RPA hands, memory, and a multi-device AI mesh" data-zh="具身化 24/7 Agent OS——72K+ 知识文件、屏幕视觉、RPA 双手、长期记忆与多设备 AI Mesh">Embodied 24/7 Agent OS — 72K+ knowledge files, screen vision, RPA hands, memory, and a multi-device AI mesh</p>
                             <div class="project-tags">
                                 <span>OpenClaw</span><span>Claude Opus</span><span>NoneBot2</span><span>Telegram</span>
                             </div>
                         </div>
                         <div class="project-back">
                             <h3>Aurora Xiaoluo 🎀</h3>
-                            <p data-en="A self-built personal AI agent on OpenClaw (Claude Opus), running 24/7 on Telegram: multi-agent orchestration, cron automation, long-term memory + a 14GB+ local knowledge base (27k+ docs) with RAG. Hardened against hallucination via behavior protocols & forced fact-checking. Also fine-tuned a local Qwen2.5-7B (Unsloth/LoRA) served via Ollama." data-zh="自建的 OpenClaw 个人 AI Agent（Claude Opus），Telegram 7×24 运行：多 Agent 协作、定时任务自动化、长期记忆 + 14GB+ 本地知识库（2.7万+文档）与 RAG 检索。通过行为协议与强制事实核验对抗幻觉。并完成本地 Qwen2.5-7B（Unsloth/LoRA）微调，经 Ollama 接入。">A self-built personal AI agent on OpenClaw (Claude Opus), 24/7 on Telegram: multi-agent orchestration, cron automation, long-term memory + 14GB+ local knowledge base (27k+ docs) with RAG. Fine-tuned a local Qwen2.5-7B served via Ollama.</p>
+                            <p data-en="The desktop brain of a five-environment AI mesh: 72,000+ files across 64 categories (~16 GB), 75K-vector search, vision-to-action loops, dreaming memory consolidation, and a locally fine-tuned Qwen2.5-7B fallback." data-zh="横跨五类环境的 AI Mesh 桌面大脑：64 类 72,000+ 文件（约 16GB）、75K 向量检索、视觉到行动闭环、梦境记忆巩固，以及本地微调 Qwen2.5-7B 备用模型。">The desktop brain of a five-environment AI mesh: 72,000+ files across 64 categories (~16 GB), 75K-vector search, vision-to-action loops, dreaming memory consolidation, and a locally fine-tuned Qwen2.5-7B fallback.</p>
                             <div class="project-links">
-                                <a href="https://github.com/Zijian-Ni" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                                <a href="https://zijian-ni.github.io/auroraluo-docs/" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Docs</a>
                             </div>
                         </div>
                     </div>
@@ -376,7 +400,7 @@
                         <div class="project-back">
                             <h3>Aurora QA 🧪</h3>
                             <p data-en="QA framework hardened across v1.0 → v1.2.1: 3-strike circuit breaker, ChaosEngine instance isolation, 30s AbortController on ReasoningEngine, 65 unit tests." data-zh="从 v1.0 迭代到 v1.2.1 的 QA 框架：3 次熔断器、ChaosEngine 实例隔离、ReasoningEngine 配 AbortController 的 30s 超时、共 65 个单元测试。">QA framework hardened v1.0 → v1.2.1: 3-strike circuit breaker, chaos isolation, 30s reasoning timeout, 65 unit tests.</p>
-                            <div class="project-links"><a href="https://github.com/Zijian-Ni" target="_blank"><i class="fab fa-github"></i> GitHub</a></div>
+                            <div class="project-links"><a href="https://github.com/Zijian-Ni/aurora-qa" target="_blank"><i class="fab fa-github"></i> GitHub</a></div>
                         </div>
                     </div>
                 </div>
@@ -394,6 +418,24 @@
                             <h3>Awesome AI Agents ⭐</h3>
                             <p data-en="Actively maintained list tracking the 2026 agent stack — foundation models (Claude Opus, GPT-5.5, Gemini 3.1, Kimi K2.6), frameworks (LangGraph, OpenClaw, Claude Code ACP), protocols (MCP, A2A), coding agents, Physical AI, and benchmarks." data-zh="持续维护的 2026 Agent 栈的综合精选列表——基础模型（Claude Opus / GPT-5.5 / Gemini 3.1 / Kimi K2.6）、框架（LangGraph / OpenClaw / Claude Code ACP）、协议（MCP / A2A）、编程 Agent、Physical AI 和基准测试。">Actively maintained list tracking the 2026 agent stack — foundation models, agent frameworks, MCP / A2A protocols, coding agents, Physical AI, and benchmarks.</p>
                             <div class="project-links"><a href="https://github.com/Zijian-Ni/awesome-ai-agents-2026" target="_blank"><i class="fab fa-github"></i> GitHub</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BattleSheep AI -->
+                <div class="project-card featured" data-category="game">
+                    <div class="project-card-inner">
+                        <div class="project-front">
+                            <div class="project-badge">87.5% Win Rate</div>
+                            <div class="project-icon"><i class="fas fa-chess-knight"></i></div>
+                            <h3>BattleSheep AI</h3>
+                            <p data-en="Shipped dissertation: an MCTS / UCT agent for a hexagonal strategy game, with Zobrist hashing and an 87.5% win rate against greedy opponents" data-zh="已交付毕业设计：面向六角棋盘策略游戏的 MCTS / UCT 智能体，采用 Zobrist 哈希，对贪心对手胜率达 87.5%">Shipped dissertation: an MCTS / UCT agent for a hexagonal strategy game, with Zobrist hashing and an 87.5% win rate against greedy opponents</p>
+                            <div class="project-tags"><span>Python</span><span>MCTS / UCT</span><span>Game AI</span><span>36 Tests</span></div>
+                        </div>
+                        <div class="project-back">
+                            <h3>BattleSheep AI 🐑</h3>
+                            <p data-en="Three agents — Random, Greedy, and MCTS/UCT — compete on a hexagonal board. Transposition detection via Zobrist hashing improves search efficiency; the final agent achieved 87.5% against greedy play." data-zh="随机、贪心与 MCTS/UCT 三种智能体在六角棋盘上对抗。通过 Zobrist 哈希检测置换局面提升搜索效率，最终智能体对贪心策略胜率达到 87.5%。">Three agents — Random, Greedy, and MCTS/UCT — compete on a hexagonal board. Transposition detection via Zobrist hashing improves search efficiency; the final agent achieved 87.5% against greedy play.</p>
+                            <div class="project-links"><a href="https://github.com/Zijian-Ni/battlesheep-ai" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                         </div>
                     </div>
                 </div>
@@ -430,7 +472,7 @@
                         <div class="project-back">
                             <h3>Search Engine 🔍</h3>
                             <p data-en="A full search engine built from scratch — web crawler, inverted index, TF-IDF ranking, all implemented in pure Python." data-zh="从零构建的完整搜索引擎——网络爬虫、倒排索引、TF-IDF排序，纯Python实现。">A complete search engine with crawler, inverted index, and TF-IDF ranking.</p>
-                            <div class="project-links"><a href="https://github.com/Zijian-Ni" target="_blank"><i class="fab fa-github"></i> GitHub</a></div>
+                            <div class="project-links"><a href="https://github.com/Zijian-Ni/comp3011-search-engine" target="_blank"><i class="fab fa-github"></i> GitHub</a></div>
                         </div>
                     </div>
                 </div>
@@ -447,7 +489,7 @@
                         <div class="project-back">
                             <h3>Aurora Xiaoyu 🌧️</h3>
                             <p data-en="An AI companion that lives inside Minecraft servers, interacting with players, assisting with builds, and bringing the Aurora Universe into the game world." data-zh="生活在Minecraft服务器中的AI伙伴，与玩家互动、协助建筑，将极光宇宙带入游戏世界。">An AI companion living inside Minecraft servers, part of the Aurora Universe.</p>
-                            <div class="project-links"><a href="https://github.com/Zijian-Ni" target="_blank"><i class="fab fa-github"></i> GitHub</a></div>
+                            <div class="project-links"><a href="https://zijian-ni.github.io/aurorayu-docs/" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Docs</a></div>
                         </div>
                     </div>
                 </div>
@@ -482,7 +524,7 @@
                         </div>
                         <div class="project-back">
                             <h3>Staye 🏠</h3>
-                            <p data-en="A full-stack Airbnb clone I designed and shipped solo (live, HTTPS): Next.js 16 + React 19 + TypeScript + Prisma + PostgreSQL(Neon) + NextAuth. ~27 pages, 18+ APIs, 126 passing unit tests, guest/host/admin roles. Maps autocomplete, payments with compensation-saga + idempotency, CSRF + zero-dep TOTP 2FA, soft-delete + GDPR anonymization, i18n, health checks, retry/circuit-breaker. LLM-assisted coding with human review on security & money logic." data-zh="我独立设计并交付的全栈 Airbnb 克隆（已上线 + HTTPS）：Next.js 16 + React 19 + TypeScript + Prisma + PostgreSQL(Neon) + NextAuth。约 27 页面、18+ 接口、126 项单测全过，房客/房东/管理员三角色。含地图自动补全、支付补偿 Saga + 幂等、CSRF + 零依赖 TOTP 双因素、软删除 + GDPR 匿名化、双语、健康检查、重试/熔断。以 LLM 辅助编码并对安全与资金逻辑做人工把关。">A full-stack Airbnb clone shipped solo (live, HTTPS): Next.js 16 + TypeScript + Prisma + PostgreSQL, ~27 pages, 18+ APIs, 126 tests, payments/2FA/i18n. LLM-assisted with human review on security & money logic.</p>
+                            <p data-en="A production short-stay platform designed and shipped solo: 27+ pages, 18+ APIs, guest/host/admin surfaces, escrow-style payouts, idempotency, TOTP 2FA, GDPR anonymisation, i18n, chaos-tested retries, and 196 passing unit tests." data-zh="独立设计并交付的生产级短租平台：27+ 页面、18+ 接口、房客/房东/管理员三端、托管式支付、幂等、TOTP 双因素、GDPR 匿名化、双语、混沌测试重试机制，以及 196 项全绿单元测试。">A production short-stay platform designed and shipped solo: 27+ pages, 18+ APIs, guest/host/admin surfaces, escrow-style payouts, idempotency, TOTP 2FA, GDPR anonymisation, i18n, chaos-tested retries, and 196 passing unit tests.</p>
                             <div class="project-links">
                                 <a href="https://stayewith.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Live</a>
                                 <a href="https://github.com/Zijian-Ni/staye" target="_blank"><i class="fab fa-github"></i> GitHub</a>
@@ -500,7 +542,21 @@
         <div class="container">
             <h2 class="section-title" data-en="Aurora Universe" data-zh="极光宇宙">Aurora Universe</h2>
             <div class="section-line"></div>
-            <p class="aurora-intro" data-en="From a Minecraft guild to a complete AI ecosystem — a journey spanning 9 years, built with dreams, code, and friendship." data-zh="从一个Minecraft公会到完整的AI生态系统——一段跨越9年的旅程，用梦想、代码和友情构建。">From a Minecraft guild to a complete AI ecosystem — a journey spanning 9 years, built with dreams, code, and friendship.</p>
+            <p class="aurora-intro" data-en="From a Minecraft guild to an embodied, multi-device AI mesh — ten digital souls designed, four nodes live, one shared universe." data-zh="从 Minecraft 公会到具身化多设备 AI Mesh——十个数字灵魂完成设计，四个节点已在线，共享同一个极光宇宙。">From a Minecraft guild to an embodied, multi-device AI mesh — ten digital souls designed, four nodes live, one shared universe.</p>
+
+            <div class="mesh-status">
+                <div class="mesh-status-head">
+                    <span><i class="fas fa-circle-nodes"></i> AURORA MESH / LIVE TOPOLOGY</span>
+                    <span class="live-signal"><i></i> 4 NODES ONLINE</span>
+                </div>
+                <div class="mesh-nodes">
+                    <div class="mesh-node"><i class="fas fa-display"></i><strong>小落</strong><span>Desktop · Brain</span></div>
+                    <div class="mesh-node"><i class="fas fa-laptop"></i><strong>小晨</strong><span>Laptop · Strategist</span></div>
+                    <div class="mesh-node"><i class="fab fa-apple"></i><strong>小雨</strong><span>Mac · Companion</span></div>
+                    <div class="mesh-node"><i class="fas fa-cloud"></i><strong>小恋</strong><span>Tokyo · Poet</span></div>
+                    <div class="mesh-node planned"><i class="fas fa-cubes"></i><strong>Minecraft</strong><span>World · Companion</span></div>
+                </div>
+            </div>
 
             <div class="aurora-timeline">
                 <div class="timeline-line"></div>
@@ -533,21 +589,22 @@
                     <div class="timeline-dot active"></div>
                     <div class="timeline-content">
                         <h3 data-en="Aurora Xiaoluo · Phase 2" data-zh="极光小落 · 第二阶段">Aurora Xiaoluo · Phase 2</h3>
-                        <p data-en="小落 evolved into a full personal AI agent on OpenClaw (Claude Opus), with a 14GB+ knowledge base, multi-agent orchestration, and a local fine-tuned model — running 24/7 on Telegram. The Aurora Universe grew to 10 AI personas across multiple machines." data-zh="小落进化为 OpenClaw 上的完整个人 AI Agent（Claude Opus），14GB+ 知识库、多 Agent 协作、本地微调模型，Telegram 7×24 运行。极光宇宙扩展为跨多台机器的 10 个 AI 人格。">小落 evolved into a full AI agent on OpenClaw — 24/7, 14GB+ knowledge base, multi-agent, local fine-tuned model.</p>
+                        <p data-en="小落 evolved into a 24/7 Agent OS with multi-agent orchestration, long-term memory, local fine-tuned inference, and a growing knowledge system." data-zh="小落进化为 24/7 Agent OS，具备多 Agent 协作、长期记忆、本地微调推理与持续增长的知识系统。">小落 evolved into a 24/7 Agent OS with multi-agent orchestration, long-term memory, local fine-tuned inference, and a growing knowledge system.</p>
                     </div>
                 </div>
 
                 <div class="timeline-item" data-year="2026">
                     <div class="timeline-dot glow"></div>
                     <div class="timeline-content">
-                        <h3 data-en="The Aurora Ecosystem" data-zh="极光生态系统">The Aurora Ecosystem</h3>
-                        <p data-en="The ecosystem expands — Aurora Xiaoyu in Minecraft, Agent Memory for cognition, MCP Gateway for connectivity, Prompt Firewall for safety. 2026 also brought the reliability layer: Aurora QA (v1.0 → v1.2.1), SemantiCache for LLM cost control, and Agent Replay Debugger for time-travel observability. Still growing." data-zh="生态持续扩展——Minecraft 中的极光小雨、用于认知的 Agent Memory、用于连接的 MCP Gateway、用于安全的 Prompt Firewall。进入 2026 后添加了可靠性层：Aurora QA（v1.0 → v1.2.1）、用于 LLM 成本控制的 SemantiCache、用于时间旅行观测的 Agent Replay Debugger。仍在成长。">Ecosystem expands into a reliability layer: Aurora QA (v1.0 → v1.2.1), SemantiCache for LLM cost control, Agent Replay Debugger for time-travel observability. Still growing.</p>
+                        <h3 data-en="The Embodied AI Mesh" data-zh="具身 AI Mesh">The Embodied AI Mesh</h3>
+                        <p data-en="Four live personas now span desktop, RTX laptop, Mac, and Tokyo cloud. 72K+ files, a 75K-vector index, Tailscale neural links, screen vision, RPA hands, and input telemetry turn the ecosystem into a real see-think-act loop." data-zh="四个在线人格横跨桌面、RTX 笔记本、Mac 与东京云端。72K+ 文件、75K 向量索引、Tailscale 神经链路、屏幕视觉、RPA 双手与输入遥测，让生态形成真实的「看见—思考—行动」闭环。">Four live personas now span desktop, RTX laptop, Mac, and Tokyo cloud. 72K+ files, a 75K-vector index, Tailscale neural links, screen vision, RPA hands, and input telemetry turn the ecosystem into a real see-think-act loop.</p>
                     </div>
                 </div>
             </div>
 
             <div class="aurora-constellation">
-                <canvas id="aurora-canvas"></canvas>
+                <canvas id="aurora-canvas" tabindex="0" aria-label="Interactive Aurora Universe constellation. Move the pointer across nodes and click to explore related projects."></canvas>
+                <p class="constellation-hint"><i class="fas fa-wand-magic-sparkles"></i> <span data-en="Explore the constellation — hover a node, click a project" data-zh="探索极光星图——悬停节点，点击查看项目">Explore the constellation — hover a node, click a project</span></p>
             </div>
         </div>
     </section>
@@ -742,7 +799,7 @@
         <div class="container">
             <h2 class="section-title" data-en="Get In Touch" data-zh="联系我">Get In Touch</h2>
             <div class="section-line"></div>
-            <p class="contact-intro" data-en="Got an interesting project? Want to collaborate on AI agents? Or just want to chat about Genshin builds? Let's connect." data-zh="有有趣的项目？想一起搞AI Agent？或者只是想聊聊原神配队？来联系我吧。">Got an interesting project? Want to collaborate on AI agents? Or just want to chat about Genshin builds? Let's connect.</p>
+            <p class="contact-intro" data-en="I'm open to AI, Agent Engineering, and Full-Stack roles — remote or on-site — as well as ambitious collaborations across embodied AI, MCP, memory, and safety." data-zh="我正在寻找 AI、Agent Engineering 与全栈方向的机会（远程或现场均可），也欢迎具身 AI、MCP、记忆与安全方向的深度合作。">I'm open to AI, Agent Engineering, and Full-Stack roles — remote or on-site — as well as ambitious collaborations across embodied AI, MCP, memory, and safety.</p>
 
             <div class="contact-grid">
                 <form class="contact-form" action="mailto:xiaoni112233@outlook.com" method="GET" enctype="text/plain">
@@ -778,7 +835,7 @@
                         <a href="https://github.com/Zijian-Ni" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
                         <a href="https://www.linkedin.com/in/%E5%AD%90%E5%81%A5-%E5%80%AA-796358316/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a>
                         <a href="https://x.com/xiaoni112233" target="_blank" rel="noopener"><i class="fab fa-x-twitter"></i></a>
-                        <a href="https://space.bilibili.com/568352430" target="_blank" rel="noopener" title="Bilibili"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.223 3.086a1.25 1.25 0 0 1 0 1.768L17.08 5.996h1.17A3.75 3.75 0 0 1 22 9.747v7.5a3.75 3.75 0 0 1-3.75 3.75H5.75A3.75 3.75 0 0 1 2 17.247v-7.5a3.75 3.75 0 0 1 3.75-3.75h1.166L5.775 4.855a1.25 1.25 0 1 1 1.767-1.768l2.652 2.652c.079.079.145.165.198.257h3.213c.053-.092.12-.18.199-.258l2.651-2.652a1.25 1.25 0 0 1 1.768 0zM18.25 8.496H5.75a1.25 1.25 0 0 0-1.248 1.173l-.002.077v7.5c0 .69.56 1.25 1.25 1.25h12.5c.69 0 1.25-.56 1.25-1.25v-7.5c0-.69-.56-1.25-1.25-1.25zM8.5 11.247c.69 0 1.25.56 1.25 1.25v1.25a1.25 1.25 0 1 1-2.5 0v-1.25c0-.69.56-1.25 1.25-1.25zm7 0c.69 0 1.25.56 1.25 1.25v1.25a1.25 1.25 0 1 1-2.5 0v-1.25c0-.69.56-1.25 1.25-1.25z"/></svg></a>
+                        <a href="https://space.bilibili.com/3546710810823385" target="_blank" rel="noopener" title="Bilibili"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.223 3.086a1.25 1.25 0 0 1 0 1.768L17.08 5.996h1.17A3.75 3.75 0 0 1 22 9.747v7.5a3.75 3.75 0 0 1-3.75 3.75H5.75A3.75 3.75 0 0 1 2 17.247v-7.5a3.75 3.75 0 0 1 3.75-3.75h1.166L5.775 4.855a1.25 1.25 0 1 1 1.767-1.768l2.652 2.652c.079.079.145.165.198.257h3.213c.053-.092.12-.18.199-.258l2.651-2.652a1.25 1.25 0 0 1 1.768 0zM18.25 8.496H5.75a1.25 1.25 0 0 0-1.248 1.173l-.002.077v7.5c0 .69.56 1.25 1.25 1.25h12.5c.69 0 1.25-.56 1.25-1.25v-7.5c0-.69-.56-1.25-1.25-1.25zM8.5 11.247c.69 0 1.25.56 1.25 1.25v1.25a1.25 1.25 0 1 1-2.5 0v-1.25c0-.69.56-1.25 1.25-1.25zm7 0c.69 0 1.25.56 1.25 1.25v1.25a1.25 1.25 0 1 1-2.5 0v-1.25c0-.69.56-1.25 1.25-1.25z"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -795,6 +852,20 @@
             </button>
         </div>
     </footer>
+
+    <div id="command-palette" class="command-palette" aria-hidden="true">
+        <button class="command-backdrop" data-command-close aria-label="Close command palette"></button>
+        <div class="command-dialog" role="dialog" aria-modal="true" aria-labelledby="command-title">
+            <div class="command-search">
+                <i class="fas fa-magnifying-glass"></i>
+                <label id="command-title" class="sr-only" for="command-input">Quick navigation</label>
+                <input id="command-input" type="search" autocomplete="off" placeholder="Navigate or search projects…" aria-label="Navigate or search projects">
+                <kbd>ESC</kbd>
+            </div>
+            <div id="command-results" class="command-results" role="listbox"></div>
+            <div class="command-footer"><span><kbd>↑↓</kbd> Navigate</span><span><kbd>↵</kbd> Open</span><span data-en="Press / anywhere" data-zh="任意位置按 /">Press / anywhere</span></div>
+        </div>
+    </div>
 
     <!-- Scripts -->
     <script src="js/particles.js"></script>
