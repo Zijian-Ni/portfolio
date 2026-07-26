@@ -1724,6 +1724,11 @@ kbd {
 @media (max-width: 768px) {
     .command-trigger { display: none; }
     .hero-content { padding-top: 76px; }
+    .hero-greeting, .hero-name, .hero-name-cn, .hero-typewriter, .hero-subtitle,
+    .hero-description, .hero-actions, .hero-social, .hero-metrics, .availability-pill {
+        opacity: 1;
+        animation: none;
+    }
     .availability-pill { font-size: .65rem; }
     .hero-description { max-width: 520px; }
     .hero-metrics { grid-template-columns: repeat(2, 1fr); gap: 20px 0; }
