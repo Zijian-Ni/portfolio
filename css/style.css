@@ -1768,3 +1768,267 @@ kbd {
     .aurora-veil, #particles-canvas { display: none; }
     .project-card:hover .project-card-inner { transform: none; }
 }
+
+/* ============================================================
+   VISION · ROADMAP · PRINCIPLES  (2026-08 增量升级)
+   统一卡片系统：同一套 border / radius / padding / 字阶
+   ============================================================ */
+
+:root {
+    --pink: #ff8fc7;
+    --gold: #ffd479;
+    --green: #46e0a8;
+    /* unified card tokens */
+    --card-radius: 14px;
+    --card-border: 1px solid rgba(162, 119, 255, .18);
+    --card-bg: linear-gradient(158deg, rgba(24, 24, 54, .88), rgba(15, 15, 40, .94));
+    --card-pad: 24px 24px 22px;
+    --text-body: #b9c0d4;      /* raised contrast for body copy */
+    --section-gap: 2.2rem;
+}
+
+/* --- shared section lead --- */
+.section-lead {
+    max-width: 720px;
+    margin: -0.4rem auto var(--section-gap);
+    text-align: center;
+    color: var(--text-body);
+    font-size: 1rem;
+    line-height: 1.72;
+    text-wrap: balance;
+}
+
+/* trim excess bottom whitespace on the three new sections */
+#vision, #roadmap, #principles { padding-bottom: 3.2rem; }
+#vision .container,
+#roadmap .container,
+#principles .container { max-width: 1160px; }
+
+/* --- unified card base --- */
+.vision-card,
+.rm-card,
+.principle {
+    border-radius: var(--card-radius);
+    border: var(--card-border);
+    background: var(--card-bg);
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.vision-card:hover,
+.rm-card:hover,
+.principle:hover {
+    border-color: rgba(162, 119, 255, .45);
+    box-shadow: 0 16px 40px rgba(8, 8, 32, .55);
+}
+
+/* ---------- VISION ---------- */
+.vision-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(258px, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+.vision-card {
+    position: relative;
+    padding: 28px 24px 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(10px);
+}
+
+.vision-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    opacity: .9;
+}
+
+.vision-card::after {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    right: -80px; top: -80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--cyan-glow), transparent 70%);
+    opacity: 0;
+    transition: opacity var(--transition);
+    pointer-events: none;
+}
+.vision-card:hover { transform: translateY(-5px); }
+.vision-card:hover::after { opacity: .45; }
+
+/* keep the top-edge family cool & cohesive */
+.vision-card[data-accent="purple"]::before { background: linear-gradient(90deg, var(--purple), var(--cyan)); }
+.vision-card[data-accent="pink"]::before   { background: linear-gradient(90deg, var(--cyan), var(--pink)); }
+.vision-card[data-accent="gold"]::before   { background: linear-gradient(90deg, var(--purple), var(--gold)); }
+
+.vision-index {
+    font-family: var(--font-mono);
+    font-size: .95rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.vision-card h3 {
+    font-size: 1.04rem;
+    margin-bottom: 10px;
+    line-height: 1.42;
+    color: #f1f2f7;
+    min-height: 2.84em;          /* 2-line lockup so baselines align */
+    display: flex;
+    align-items: flex-start;
+}
+
+.vision-card p {
+    font-size: .9rem;
+    color: var(--text-body);
+    line-height: 1.72;
+    margin-top: auto;
+}
+
+.vision-manifesto {
+    margin: 26px auto 0;
+    max-width: 100%;
+    padding: 30px 36px;
+    border-radius: var(--card-radius);
+    border: var(--card-border);
+    border-left: 3px solid var(--purple);
+    background: linear-gradient(120deg, rgba(162, 119, 255, .13), rgba(0, 217, 255, .06));
+    text-align: center;
+}
+.vision-manifesto p {
+    font-size: 1.16rem;
+    line-height: 1.72;
+    color: #f2f3f8;
+    font-style: italic;
+    max-width: 68ch;
+    margin: 0 auto;
+    text-wrap: balance;
+}
+
+/* ---------- ROADMAP ---------- */
+.roadmap-legend {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 26px;
+}
+.rm-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: .76rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(162, 119, 255, .2);
+    background: rgba(15, 15, 42, .7);
+    color: var(--text-body);
+}
+.rm-chip.shipped   { color: var(--green); border-color: rgba(70, 224, 168, .4); }
+.rm-chip.building  { color: var(--cyan);  border-color: rgba(0, 217, 255, .4); }
+.rm-chip.exploring { color: var(--purple);border-color: rgba(162, 119, 255, .45); }
+.rm-chip.dream     { color: var(--gold);  border-color: rgba(255, 212, 121, .4); }
+
+.roadmap-track {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.rm-column { display: flex; flex-direction: column; gap: 12px; }
+
+.rm-col-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(162, 119, 255, .18);
+    margin-bottom: 2px;
+}
+.rm-col-title.shipped   { color: var(--green);  border-bottom-color: rgba(70, 224, 168, .35); }
+.rm-col-title.building  { color: var(--cyan);   border-bottom-color: rgba(0, 217, 255, .35); }
+.rm-col-title.exploring { color: var(--purple); border-bottom-color: rgba(162, 119, 255, .4); }
+.rm-col-title.dream     { color: var(--gold);   border-bottom-color: rgba(255, 212, 121, .35); }
+
+.rm-card {
+    position: relative;
+    padding: 17px 18px 16px;
+}
+.rm-card:hover { transform: translateY(-3px); }
+
+.rm-card h4 {
+    font-size: .93rem;
+    margin-bottom: 7px;
+    color: #f1f2f7;
+    line-height: 1.45;
+}
+.rm-card p {
+    font-size: .845rem;
+    color: var(--text-body);
+    line-height: 1.66;
+}
+
+/* ---------- PRINCIPLES ---------- */
+.principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 16px;
+}
+.principle {
+    position: relative;
+    padding: 26px 24px 24px 62px;
+}
+.principle:hover { transform: translateY(-4px); }
+
+.principle-num {
+    position: absolute;
+    left: 22px; top: 25px;
+    font-family: var(--font-mono);
+    font-size: 1.12rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+.principle h4 {
+    font-size: .98rem;
+    margin-bottom: 9px;
+    color: #f1f2f7;
+    line-height: 1.42;
+}
+.principle p {
+    font-size: .88rem;
+    color: var(--text-body);
+    line-height: 1.7;
+}
+
+@media (max-width: 1080px) {
+    .roadmap-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+    .roadmap-track { grid-template-columns: 1fr; }
+    .vision-card { padding: 24px 20px; }
+    .vision-card h3 { min-height: auto; }
+    .vision-manifesto { padding: 22px 20px; }
+    .vision-manifesto p { font-size: 1rem; }
+    .principle { padding: 22px 18px 20px 56px; }
+}

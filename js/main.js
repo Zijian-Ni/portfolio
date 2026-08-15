@@ -323,9 +323,13 @@
 
     const sectionCommands = [
         ['about', 'fa-user-astronaut', 'About', '关于'],
+        ['vision', 'fa-lightbulb', 'Vision', '愿景'],
         ['techstack', 'fa-code', 'Tech Stack', '技术栈'],
         ['projects', 'fa-layer-group', 'Projects', '项目'],
+        ['agent-systems', 'fa-diagram-project', 'Agent Systems', 'Agent 系统'],
         ['aurora', 'fa-circle-nodes', 'Aurora Universe', '极光宇宙'],
+        ['roadmap', 'fa-route', 'Roadmap', '路线图'],
+        ['principles', 'fa-scale-balanced', 'How I Build', '我如何构建'],
         ['education', 'fa-graduation-cap', 'Education', '教育'],
         ['blog', 'fa-pen-nib', 'Blog', '随笔'],
         ['github-stats', 'fa-code-branch', 'GitHub Analytics', 'GitHub 统计'],
