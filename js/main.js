@@ -201,7 +201,7 @@
 
             const filter = btn.getAttribute('data-filter');
             techCards.forEach((card) => {
-                if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                if (filter === 'all' || (card.getAttribute('data-category') || '').split(/\s+/).includes(filter)) {
                     card.classList.remove('hidden');
                 } else {
                     card.classList.add('hidden');
@@ -223,7 +223,7 @@
 
             const filter = btn.getAttribute('data-filter');
             projectCards.forEach((card) => {
-                if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                if (filter === 'all' || (card.getAttribute('data-category') || '').split(/\s+/).includes(filter)) {
                     card.classList.remove('hidden');
                 } else {
                     card.classList.add('hidden');

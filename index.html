@@ -54,6 +54,7 @@
                 <li><a href="#about" data-en="About" data-zh="关于">About</a></li>
                 <li><a href="#techstack" data-en="Skills" data-zh="技术栈">Skills</a></li>
                 <li><a href="#projects" data-en="Projects" data-zh="项目">Projects</a></li>
+                <li><a href="#agent-systems" data-en="Agents" data-zh="Agent">Agents</a></li>
                 <li><a href="#aurora" data-en="Aurora" data-zh="极光">Aurora</a></li>
                 <li><a href="#education" data-en="Education" data-zh="教育">Education</a></li>
                 <li><a href="#interests" data-en="Interests" data-zh="兴趣">Interests</a></li>
@@ -240,11 +241,86 @@
             <div class="project-filters">
                 <button class="project-filter active" data-filter="all" data-en="All" data-zh="全部">All</button>
                 <button class="project-filter" data-filter="ai-agent" data-en="AI Agent" data-zh="AI Agent">AI Agent</button>
+                <button class="project-filter" data-filter="agent-tool" data-en="Agent Tools" data-zh="Agent 工具">Agent Tools</button>
+                <button class="project-filter" data-filter="for-everyone" data-en="For Everyone" data-zh="人人可用">For Everyone</button>
                 <button class="project-filter" data-filter="web" data-en="Web" data-zh="Web">Web</button>
                 <button class="project-filter" data-filter="game" data-en="Game" data-zh="游戏">Game</button>
                 <button class="project-filter" data-filter="tool" data-en="Tool" data-zh="工具">Tool</button>
             </div>
             <div class="projects-grid" id="projects-grid">
+
+                <!-- Aurora Orchestra -->
+                <div class="project-card featured" data-category="ai-agent agent-tool">
+                    <div class="project-card-inner">
+                        <div class="project-front">
+                            <div class="project-badge">★ New</div>
+                            <div class="project-icon"><i class="fas fa-sitemap"></i></div>
+                            <h3>Aurora Orchestra</h3>
+                            <p data-en="Multi-harness desktop conductor: OpenClaw plans, Hermes explores, DeepSeek Harness executes — every run leaves a Live Trace + Evidence Pack" data-zh="多 harness 桌面指挥台：OpenClaw 分轨、Hermes 探索、DSH 执行，每次任务留下 Live Trace 与证据包">Multi-harness desktop conductor: OpenClaw × Hermes × DeepSeek Harness over ACP</p>
+                            <div class="project-tags"><span>Electron</span><span>ACP</span><span>OpenClaw</span></div>
+                        </div>
+                        <div class="project-back">
+                            <h3>Aurora Orchestra 🎀</h3>
+                            <p data-en="Not another chat UI. Xiaoluo routes real ACP agents (Hermes explore + DSH execute), shows route preview, live trace, and ships a portfolio-ready evidence pack. Triple-agent run verified 2026-08-15." data-zh="不是又一个聊天壳。小落真实调度 ACP 智能体（Hermes 探索 + DSH 执行），带路由预览、实时轨迹与可上主页的证据包。2026-08-15 三端实证已跑通。">Not another chat UI — real ACP orchestration with evidence packs.</p>
+                            <div class="project-links"><a href="https://github.com/Zijian-Ni/aurora-orchestra" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Traceboard -->
+                <div class="project-card featured" data-category="ai-agent agent-tool for-everyone">
+                    <div class="project-card-inner">
+                        <div class="project-front">
+                            <div class="project-badge">★ New</div>
+                            <div class="project-icon"><i class="fas fa-stream"></i></div>
+                            <h3>Traceboard</h3>
+                            <p data-en="Shareable multi-agent trace player — swimlanes, filters, URL share. Prove what your agents actually did" data-zh="可分享的多 Agent 轨迹播放器：泳道、筛选、URL 分享。证明 Agent 真正做了什么">Shareable multi-agent orchestration trace player</p>
+                            <div class="project-tags"><span>Static</span><span>JSONL</span><span>Portfolio</span></div>
+                        </div>
+                        <div class="project-back">
+                            <h3>Traceboard 🎬</h3>
+                            <p data-en="Drop a JSONL trace, get agent swimlanes + event drawer + shareable link. Bundled real OpenClaw×Hermes×DSH demo. Zero backend, GitHub Pages ready." data-zh="拖入 JSONL 轨迹即可得到 Agent 泳道、事件抽屉与可分享链接。内置真实三端 demo。零后端，可挂 GitHub Pages。">Drop JSONL → swimlanes + shareable proof. Zero backend.</p>
+                            <div class="project-links"><a href="https://github.com/Zijian-Ni/traceboard" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Distillery -->
+                <div class="project-card" data-category="ai-agent agent-tool">
+                    <div class="project-card-inner">
+                        <div class="project-front">
+                            <div class="project-badge">★ New</div>
+                            <div class="project-icon"><i class="fas fa-flask"></i></div>
+                            <h3>Skill Distillery</h3>
+                            <p data-en="Turn messy agent transcripts into agentskills-compatible SKILL.md drafts with a verify gate" data-zh="把杂乱 Agent 会话蒸馏成带验证门的 SKILL.md">Transcript → SKILL.md + verify gate</p>
+                            <div class="project-tags"><span>CLI</span><span>TypeScript</span><span>Offline</span></div>
+                        </div>
+                        <div class="project-back">
+                            <h3>Skill Distillery 🧪</h3>
+                            <p data-en="Offline heuristics extract steps, triggers, risk, and a runnable check from JSONL/markdown. 35 unit tests. Not just ChatGPT summarization." data-zh="离线启发式从 JSONL/Markdown 抽取步骤、触发词、风险与可运行检查。35 个单测。不是又一次「让 ChatGPT 总结」。">Offline distill + verify. 35 tests green.</p>
+                            <div class="project-links"><a href="https://github.com/Zijian-Ni/skill-distillery" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ClaimTape -->
+                <div class="project-card featured" data-category="for-everyone agent-tool ai-agent">
+                    <div class="project-card-inner">
+                        <div class="project-front">
+                            <div class="project-badge">★ New</div>
+                            <div class="project-icon"><i class="fas fa-clipboard-check"></i></div>
+                            <h3>ClaimTape</h3>
+                            <p data-en="Did the AI actually prove that? Offline claim-by-claim trust report for students, PMs, devs & parents" data-zh="AI 真的证明了吗？离线逐条主张可信度报告——学生、产品、开发者、家长都能用">Did the AI actually prove that?</p>
+                            <div class="project-tags"><span>Everyone</span><span>Offline</span><span>Trust</span></div>
+                        </div>
+                        <div class="project-back">
+                            <h3>ClaimTape 📋</h3>
+                            <p data-en="Paste an AI answer + optional evidence. Get Supported / Unsupported / Contradicted cards, risk flags (100%, already deployed), trust score, export MD/JSON. Local-only, no API key." data-zh="粘贴 AI 回答 + 可选证据，得到 Supported/Unsupported/Contradicted 卡片、风险标记（100%/已上线）、信任分、导出 MD/JSON。纯本地，无需 API Key。">Local claim audit for overconfident AI.</p>
+                            <div class="project-links"><a href="https://github.com/Zijian-Ni/claimtape" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
+                        </div>
+                    </div>
+                </div>
+
 
                 <!-- Aurora Xiaoluo -->
                 <div class="project-card featured" data-category="ai-agent">
@@ -540,7 +616,71 @@
     </section>
 
     <!-- ==================== AURORA UNIVERSE ==================== -->
-    <section id="aurora" class="section">
+    
+    <!-- ==================== AGENT SYSTEMS ==================== -->
+    <section id="agent-systems" class="section">
+        <div class="container">
+            <h2 class="section-title" data-en="Agent Systems" data-zh="Agent 系统">Agent Systems</h2>
+            <div class="section-line"></div>
+            <p class="section-subtitle" style="text-align:center;max-width:820px;margin:0 auto 2rem;opacity:.85;" data-en="From engineer tooling to everyday trust — multi-agent orchestration you can audit, distill, and share." data-zh="从工程师工具到日常可信校验——可审计、可蒸馏、可分享的多 Agent 编排。">From engineer tooling to everyday trust — multi-agent orchestration you can audit, distill, and share.</p>
+            <div class="projects-grid" style="margin-top:1rem;">
+                <div class="project-card featured" data-category="ai-agent">
+                    <div class="project-card-inner">
+                        <div class="project-front">
+                            <div class="project-icon"><i class="fas fa-sitemap"></i></div>
+                            <h3 data-en="Orchestra Studio" data-zh="指挥台">Orchestra Studio</h3>
+                            <p data-en="OpenClaw conducts · Hermes explores · DSH executes" data-zh="OpenClaw 指挥 · Hermes 探索 · DSH 执行">OpenClaw · Hermes · DSH</p>
+                        </div>
+                        <div class="project-back">
+                            <p data-en="Desktop multi-harness control room with Live Trace and Evidence Pack." data-zh="桌面多 harness 控制室，含 Live Trace 与证据包。">Desktop multi-harness control room.</p>
+                            <div class="project-links"><a href="https://github.com/Zijian-Ni/aurora-orchestra" target="_blank">GitHub</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card featured" data-category="ai-agent">
+                    <div class="project-card-inner">
+                        <div class="project-front">
+                            <div class="project-icon"><i class="fas fa-stream"></i></div>
+                            <h3>Trace Black Box</h3>
+                            <p data-en="Turn a black-box run into a replayable score" data-zh="把黑盒跑次变成可回放的指挥谱">Replayable agent score</p>
+                        </div>
+                        <div class="project-back">
+                            <p data-en="Traceboard plays JSONL swimlanes anyone can open in 30 seconds." data-zh="Traceboard 播放 JSONL 泳道，30 秒看懂一次协作。">JSONL swimlanes for hiring managers too.</p>
+                            <div class="project-links"><a href="https://github.com/Zijian-Ni/traceboard" target="_blank">GitHub</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-category="ai-agent">
+                    <div class="project-card-inner">
+                        <div class="project-front">
+                            <div class="project-icon"><i class="fas fa-flask"></i></div>
+                            <h3>Skill Distillery</h3>
+                            <p data-en="Win once → loadable skill" data-zh="打赢一次 → 可加载技能">Transcript → SKILL.md</p>
+                        </div>
+                        <div class="project-back">
+                            <p data-en="Distill triggers, steps, risk, verify gate — offline." data-zh="蒸馏触发词、步骤、风险与验证门——默认离线。">Offline skill extraction + verify.</p>
+                            <div class="project-links"><a href="https://github.com/Zijian-Ni/skill-distillery" target="_blank">GitHub</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card featured" data-category="for-everyone">
+                    <div class="project-card-inner">
+                        <div class="project-front">
+                            <div class="project-icon"><i class="fas fa-clipboard-check"></i></div>
+                            <h3 data-en="Trust for Everyone" data-zh="人人可信">Trust for Everyone</h3>
+                            <p data-en="ClaimTape catches overconfident AI" data-zh="ClaimTape 抓住过度自信的 AI">Claim-by-claim trust</p>
+                        </div>
+                        <div class="project-back">
+                            <p data-en="Students, parents, PMs: paste answer + evidence, get a trust score." data-zh="学生、家长、产品：粘贴回答与证据，得到信任分。">No API key. Local-only trust report.</p>
+                            <div class="project-links"><a href="https://github.com/Zijian-Ni/claimtape" target="_blank">GitHub</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section id="aurora" class="section">
         <div class="container">
             <h2 class="section-title" data-en="Aurora Universe" data-zh="极光宇宙">Aurora Universe</h2>
             <div class="section-line"></div>
