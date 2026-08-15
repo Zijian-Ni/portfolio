@@ -26,7 +26,7 @@ The site mirrors the latest highlights from the [GitHub profile README](https://
 
 - 2026 graduation and availability for AI / Agent / Full-Stack roles
 - Aurora Universe multi-device AI mesh and embodied agent stack
-- 72,000+ knowledge files, four live nodes, and 24/7 Agent OS
+- 84,000+ knowledge files, four live nodes, and 24/7 Agent OS
 - BattleSheep AI, Staye, Philiapedia, and the wider open-source portfolio
 
 ## 🛠️ Tech Stack
